@@ -7,9 +7,10 @@ const Form = () => {
     email:"",
     comments:"",
     check: false,
-    radio:false,
+    radio:"",
+    car:""
   })
-//   console.log(formData); 
+  
   function changeHandler(e){
     const {name,check,type,value}=e.target 
     setFormData((prev)=>{
@@ -19,9 +20,14 @@ const Form = () => {
         }
     });
   }
+  function Submit(e){
+    e.preventDefault();
+    // send
+    console.log(formData); 
+  }
     return (
         <div>
-            <form>
+            <form onSubmit={Submit}>
                 <div>
                     <label>First Name : </label>
                     <input type='text'placeholder="Write first name" name="first" value={formData.first} onChange={changeHandler}></input>
@@ -41,10 +47,25 @@ const Form = () => {
                     <input id='visible' type='checkbox' onChange={changeHandler} name='check' checked={formData.check}></input>
                     <label htmlFor='visible'>Clicked</label>
                 </div>
-                 <div>
-                    <input id='button' type='radio' onChange={changeHandler} name='radio' checked={formData.radio}></input>
+                 <fieldset>
+                    <legend>Mode:</legend>
+                    <input id='button' type='radio' onChange={changeHandler} name='radio' checked={formData.radio==='Online'} value="Online"></input>
                     <label htmlFor='button'>Radio Button</label>
+                    <input id='btn' type='radio' onChange={changeHandler} name='radio' checked={formData.radio==='Offline'} value="Offline"></input>
+                    <label htmlFor='btn'>Button</label>
+                </fieldset>
+                <div>
+                    <select
+                    onChange={changeHandler} name="car" value={formData.car}>
+                        <option>Select</option>
+                        <option value="Scorpio">Scorpio</option>
+                        <option value="BMW">BMW M5</option>
+                        <option value="Ferrari">Ferrari</option>
+                        <option value="Porche">Porche</option>
+                    </select>
                 </div>
+                {/* <input type="submit" value='submit'></input> */}
+                <button>Submit</button>
             </form>
         </div>
     )
